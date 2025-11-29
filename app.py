@@ -94,10 +94,9 @@ def delete_book(book_id):
     db.session.delete(book)
     db.session.commit()
     return jsonify({"message": f"Book {book_id} deleted successfully"}), 200
-
-
-if __name__ == "__main__":
-    # Make sure tables exist before running
+    
+    if __name__ == "__main__":
     with app.app_context():
         db.create_all()
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)
+
